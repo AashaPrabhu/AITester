@@ -1,0 +1,4 @@
+.env
+.tmp/
+output/
+__pycache__/

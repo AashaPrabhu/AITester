@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Plan Creator</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --accent: #2563eb; --ok: #15803d; --bad: #dc2626; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+  button.primary, button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: wait; }
+  input, textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: Field; color: FieldText; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 16px 0; padding: 0 16px 16px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  .note { border-left: 4px solid #d97706; padding: 4px 12px; margin: 12px 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .asked { background: #8882; padding: 8px 12px; border-radius: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Test Plan Creator</h1>
+  <nav>
+    <button id="tab-plan" aria-selected="true">Test plan</button>
+    <button id="tab-settings" aria-selected="false">Settings</button>
+  </nav>
+</header>
+
+<main id="view-plan">
+  <form id="ask">
+    <label for="prompt">What should I do?</label>
+    <textarea id="prompt" rows="3" maxlength="1000" required
+      placeholder="Fetch KAN-5 and create a test plan"></textarea>
+    <div class="row">
+      <button class="primary" id="send">Create test plan</button>
+      <span id="status" role="status"></span>
+    </div>
+  </form>
+  <div id="result"></div>
+</main>
+
+<main id="view-settings" hidden>
+  <form id="settings">
+    <fieldset>
+      <legend>Jira</legend>
+      <label for="JIRA_BASE_URL">Jira URL (API address)</label>
+      <input id="JIRA_BASE_URL" placeholder="https://yoursite.atlassian.net">
+      <label for="JIRA_EMAIL">Email</label>
+      <input id="JIRA_EMAIL" type="email" autocomplete="off">
+      <label for="JIRA_API_TOKEN">API token</label>
+      <input id="JIRA_API_TOKEN" type="password" autocomplete="new-password">
+      <div class="row"><button type="button" data-test="jira">Test Jira connection</button><span id="result-jira" role="status"></span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Groq</legend>
+      <label for="GROQ_API_KEY">API key</label>
+      <input id="GROQ_API_KEY" type="password" autocomplete="new-password">
+      <label for="GROQ_MODEL">Model</label>
+      <input id="GROQ_MODEL">
+      <div class="row"><button type="button" data-test="groq">Test Groq connection</button><span id="result-groq" role="status"></span></div>
+    </fieldset>
+    <div class="row"><button class="primary">Save settings</button><span id="saved" role="status"></span></div>
+    <p>Keys are saved in the <code>.env</code> file on this computer and are not shown again.</p>
+  </form>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
