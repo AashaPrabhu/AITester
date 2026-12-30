@@ -25,6 +25,7 @@ One entry per step: time, what was done, errors, result. Newest at the bottom.
 | 18:57 | Code review of the retry path | A rate-limited second try would discard a valid first plan | Fixed, 16 tests pass |
 | 18:57 | **Phase 5:** README, restarted the local server | None | http://127.0.0.1:8765 |
 | 19:02 | Ran the app again: unit tests, and in a browser both test buttons and two prompts, with no keys saved | Jira site still 404 | 16 tests passed; each case showed a clear message |
+| 19:07 | You confirmed the Jira access has expired | Live Jira test not possible | Chapters 4 and 7 committed. Pushing needs a new GitHub sign-in |
 
 ## Tests
 
